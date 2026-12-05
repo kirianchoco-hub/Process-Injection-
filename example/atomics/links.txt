@@ -1,0 +1,39 @@
+Tải thủ công qua trình duyệt (Đơn giản nhất, không sợ lỗi mạng)
+Đây là phương pháp trực quan nhất, phù hợp với người mới bắt đầu.
+
+Tải gói nén atomics:
+
+Mở trình duyệt, truy cập: https://github.com/redcanaryco/atomic-red-team
+
+Nhấp vào nút màu xanh Code, chọn Download ZIP.
+
+Sau khi tải về, giải nén file zip, bạn sẽ thấy một thư mục tên atomic-red-team-master.
+
+Vào thư mục đó, tìm thư mục con tên atomics và sao chép nó ra nơi bạn muốn (ví dụ E:\Malware_Analysist\).
+
+Tải framework thực thi (Invoke-AtomicRedTeam):
+
+Truy cập: https://github.com/redcanaryco/invoke-atomicredteam
+
+Nhấp Code -> Download ZIP.
+
+Giải nén, bạn sẽ thấy thư mục invoke-atomicredteam-master. Đổi tên thành invoke-atomicredteam (bỏ hậu tố -master).
+
+Sắp xếp thư mục:
+Đặt hai thư mục vừa tải vào cùng một vị trí, cấu trúc như sau:
+
+text
+E:\Malware_Analysist\
+├── atomics\                  (thư mục vừa sao chép)
+└── invoke-atomicredteam\     (thư mục đã đổi tên)
+Cài đặt module PowerShell:
+Mở PowerShell (quyền quản trị viên), chạy các lệnh sau để cài module phụ thuộc và nhập framework:
+
+powershell
+Install-Module -Name powershell-yaml -Scope CurrentUser -Force
+Import-Module "E:\Malware_Analysist\invoke-atomicredteam\Invoke-AtomicRedTeam.psd1" -Force
+Xác minh:
+Chạy lệnh sau, nếu liệt kê được các bài kiểm thử là thành công:
+
+powershell
+Invoke-AtomicTest T1055 -ShowDetailsBrief -PathToAtomicsFolder "E:\Malware_Analysist\atomics"
